@@ -482,6 +482,410 @@ const CA_KNOWLEDGE_CARDS = [
       }
     ],
     tip: 'Always prepare **Working Notes for New Profit Sharing Ratio & Sacrificing/Gaining Ratio** cleanly at the top, and distribute all accumulated reserves/P&L balances in Old Ratio before admitting or retiring a partner.'
+  },
+  {
+    title: 'Buy-Back of Securities (Sections 68–70, Companies Act, 2013)',
+    level: 'Intermediate',
+    subject: 'Paper-1: Advanced Accounting',
+    keywords: 'buy back buy-back of securities sec 68 69 70 capital redemption reserve crr debt equity ratio 25% 2:1 free reserves',
+    overview: 'Buy-back of securities is the corporate action by which a company repurchases its own equity shares or other specified securities under Sections 68, 69, and 70 of the Companies Act, 2013 to optimise capital structure or distribute surplus cash.',
+    sections: [
+      {
+        heading: 'Sources & Statutory Conditions (Section 68)',
+        bullets: [
+          '**Permitted Sources (`Sec. 68(1)`):** (a) Free Reserves, (b) Securities Premium Account, or (c) Proceeds of an earlier issue of any shares or other specified securities (not of the same kind of shares being bought back).',
+          '**Authorisation & Limits (`Sec. 68(2)`):** Must be authorised by **Articles of Association (AOA)**; Board Resolution up to **10%** of paid-up equity + free reserves; **Special Resolution** up to **25%** of aggregate paid-up capital + free reserves (and equity buy-back <= 25% of total paid-up equity capital in a financial year).',
+          '**Post Buy-Back Debt-Equity Ratio:** Aggregate secured + unsecured debts after buy-back must not exceed **twice (2:1)** the paid-up capital and free reserves.'
+        ]
+      },
+      {
+        heading: 'Capital Redemption Reserve (CRR) & Accounting Entries',
+        formula: 'CRR Transfer = Nominal Value of Shares Bought Back − Nominal Value of Fresh Issue',
+        bullets: [
+          '**Section 69 CRR Mandate:** Where shares are bought back out of free reserves or securities premium, transfer a sum equal to the **nominal value** of shares bought back to **Capital Redemption Reserve (CRR)** (usable only for issuing fully paid **bonus shares**).',
+          '**Journal Sequence:** (1) Record due on buy-back (`Equity Share Capital Dr.`, `Premium on Buy-back Dr.` to `Equity Shareholders A/c`), (2) Write off premium on buy-back against Securities Premium / Free Reserves, (3) Transfer to CRR (`Free Reserves / Securities Premium Dr. to CRR A/c`), (4) Pay shareholders (`Equity Shareholders A/c Dr. to Bank`).'
+        ]
+      },
+      {
+        heading: 'Prohibitions (Section 70) & Extinguishment',
+        bullets: [
+          'Cannot buy back through any subsidiary, investment company, or if default exists in repayment of deposits, debentures, preference shares, dividend, or term loan (unless 3 years have lapsed after remedying default).',
+          'Shares bought back must be extinguished and physically destroyed within **7 days** of completion; no further issue of same kind of shares within **6 months** (except bonus/ESOP/conversion).'
+        ]
+      }
+    ],
+    tip: 'Always run all **Three Ceiling Tests** (`Shares Outstanding Test 25%`, `Resource Test 25%`, and `Debt-Equity Ratio Test 2:1`) in a working table — the **lowest** of the three gives the maximum permissible number of shares to be bought back!'
+  },
+  {
+    title: 'Internal Reconstruction & Capital Reduction (Section 66)',
+    level: 'Intermediate',
+    subject: 'Paper-1: Advanced Accounting',
+    keywords: 'internal reconstruction capital reduction scheme sec 66 reorganization accumulated losses goodwill fictitious assets sacrifice',
+    overview: 'Internal Reconstruction is an arrangement under Section 66 of the Companies Act, 2013 where a financially distressed company reorganises its share capital and liabilities without going into liquidation, writing off accumulated losses and overvalued assets through a **Capital Reduction (Reconstruction) Account**.',
+    sections: [
+      {
+        heading: 'Methods of Altering Capital & Liabilities',
+        bullets: [
+          '**Sub-division / Consolidation (`Sec. 61`):** Changing nominal denomination of shares without reducing total paid-up capital.',
+          '**Reduction of Share Capital (`Sec. 66`):** Reducing paid-up value per share (with or without reducing face value), cancelling uncalled liability, or cancelling paid-up capital lost/unrepresented by available assets.',
+          '**Sacrifice by Stakeholders:** Preference shareholders waiving arrears of dividend, debenture holders or creditors accepting part settlement, equity shares, or reduced rate.'
+        ]
+      },
+      {
+        heading: 'Capital Reduction Account Rules',
+        formula: 'Capital Reduction Surplus = Sacrifices + Asset Revaluations Upward − Losses Written Off',
+        bullets: [
+          '**Credit Side:** Amount sacrificed by equity/preference shareholders, debenture holders, creditors, reserve utilisation, and upward revaluation of assets.',
+          '**Debit Side:** Write off Debit balance of P&L, Preliminary Expenses, Discount on Issue, Goodwill/Intangibles, and downward revaluation of fixed assets/inventories.',
+          '**Closing Balance:** Any credit balance remaining in Capital Reduction A/c after writing off all losses/fictitious assets **must be transferred to Capital Reserve** (never to General Reserve or P&L).'
+        ]
+      }
+    ],
+    tip: 'In Internal Reconstruction problems, check **Contingent Liabilities** and **Arrears of Cumulative Preference Dividend** carefully — waiver of unrecorded arrears requires **no entry**, whereas settlement/payment of waived arrears is debited to Capital Reduction A/c!'
+  },
+  {
+    title: 'SA 700, SA 701, SA 705 & SA 706 — Audit Reporting Suite',
+    level: 'Intermediate',
+    subject: 'Paper-5: Auditing and Ethics',
+    keywords: 'sa 700 sa 701 sa 705 sa 706 audit report key audit matters kam modified opinion qualified adverse disclaimer emphasis of matter other matter',
+    overview: 'The SA 700 series prescribes the auditor\'s responsibility for forming an opinion on financial statements (`SA 700`), communicating Key Audit Matters (`SA 701`), issuing modified opinions (`SA 705`), and including Emphasis of Matter / Other Matter paragraphs (`SA 706`).',
+    sections: [
+      {
+        heading: 'Types of Audit Opinions (SA 700 & SA 705)',
+        bullets: [
+          '**Unmodified (Clean) Opinion (`SA 700`):** Financial statements are prepared, in all material respects, in accordance with the applicable financial reporting framework (`true and fair view`).',
+          '**Qualified Opinion (`SA 705`):** Misstatement or inability to obtain sufficient appropriate audit evidence is **Material, NOT Pervasive** ("Except for...").',
+          '**Adverse Opinion (`SA 705`):** Misstatement is **Both Material AND Pervasive** ("Do not present a true and fair view").',
+          '**Disclaimer of Opinion (`SA 705`):** Inability to obtain sufficient appropriate audit evidence is **Both Material AND Pervasive** ("Auditor does not express an opinion").'
+        ]
+      },
+      {
+        heading: 'SA 701 (Key Audit Matters) & SA 706 (EOM / OM Paragraphs)',
+        bullets: [
+          '**Key Audit Matters (`SA 701`):** Mandatory for audits of listed entities — matters of most significance in the audit selected from matters communicated with Those Charged With Governance (TCWG). Never a substitute for a modified opinion.',
+          '**Emphasis of Matter (`EOM` — SA 706):** Draws users\' attention to a matter **already appropriately presented or disclosed** in the financial statements that is fundamental to understanding (e.g., major litigation uncertainty, subsequent catastrophe).',
+          '**Other Matter (`OM` — SA 706):** Refers to a matter **not presented or disclosed** in the financial statements that is relevant to users\' understanding of the audit, auditor\'s responsibilities, or report (e.g., prior period audited by predecessor auditor).'
+        ]
+      }
+    ],
+    tip: 'In exam case studies, build a quick **2×2 Matrix (Materiality vs. Pervasiveness)** before concluding between Qualified, Adverse, or Disclaimer, and never put a qualification inside an Emphasis of Matter paragraph!'
+  },
+  {
+    title: 'AS 16 (Borrowing Costs), AS 19 (Leases) & AS 29 (Provisions)',
+    level: 'Intermediate',
+    subject: 'Paper-1: Advanced Accounting',
+    keywords: 'as 16 as 19 as 29 borrowing costs qualifying asset capitalisation leases finance operating provisions contingent liability contingent asset',
+    overview: 'AS 16, AS 19, and AS 29 govern three high-frequency Advanced Accounting areas: capitalising borrowing costs on qualifying assets (`AS 16`), classifying and accounting for leases (`AS 19`), and recognising provisions vs. disclosing contingencies (`AS 29`).',
+    sections: [
+      {
+        heading: 'AS 16 — Borrowing Costs',
+        bullets: [
+          '**Qualifying Asset:** An asset that necessarily takes a **substantial period of time** (ordinarily 12 months) to get ready for its intended use or sale.',
+          '**Capitalisation Rule:** Capitalise borrowing costs **directly attributable** to acquisition, construction, or production of a qualifying asset; reduce specific borrowing cost by any temporary investment income earned; compute **weighted average capitalisation rate** for general borrowings.',
+          '**Commencement, Suspension & Cessation:** Begin when expenditure is incurred + borrowing costs incurred + activities in progress; **suspend** during extended interruption of active development; **cease** when substantially all activities are complete.'
+        ]
+      },
+      {
+        heading: 'AS 19 — Leases (Finance vs. Operating)',
+        bullets: [
+          '**Finance Lease:** Transfers substantially all risks and rewards incidental to ownership (e.g., ownership transfers, bargain purchase option, lease term covers major part of economic life, PV of MLP covers substantially all fair value). Lessee capitalises asset + lease liability at lower of **Fair Value** or **PV of Minimum Lease Payments**.',
+          '**Operating Lease:** Lease payments recognised as expense/income on a **straight-line basis** over the lease term unless another systematic basis is more representative.'
+        ]
+      },
+      {
+        heading: 'AS 29 — Provisions, Contingent Liabilities & Contingent Assets',
+        bullets: [
+          '**Provision (Recognise in Balance Sheet):** Present obligation from past event + **Probable (>50%)** outflow of resources + reliable estimate.',
+          '**Contingent Liability (Disclose in Notes):** Possible obligation OR present obligation where outflow is not probable/cannot be reliably estimated (ignore if **remote**).',
+          '**Contingent Asset:** Neither recognised nor disclosed in financial statements unless inflow is **virtually certain** (disclosed only in Board\'s Report if probable).'
+        ]
+      }
+    ],
+    tip: 'In AS 29 problems, test **Present Obligation + Probable Outflow + Reliable Estimate** step-by-step; remember AS 29 prohibits creating provisions for future operating losses.'
+  },
+  {
+    title: 'Residential Status & Scope of Total Income (Sections 5, 6 & 9)',
+    level: 'Intermediate',
+    subject: 'Paper-3A: Income-tax Law',
+    keywords: 'residential status ror rnor non resident sec 5 sec 6 sec 9 deemed accrue arise 182 days 60 days 120 days 15 lakhs scope of total income',
+    overview: 'Under the Income-tax Act, tax incidence depends on a person\'s **Residential Status** in India during the relevant Previous Year (`Section 6`) rather than citizenship, determining which global or Indian incomes fall within Scope of Total Income (`Section 5`).',
+    sections: [
+      {
+        heading: 'Individual Residential Status (Section 6(1) & 6(1A))',
+        bullets: [
+          '**Basic Conditions:** Stay in India **(a)** >= **182 days** in the PY, **OR (b)** >= **60 days** in the PY AND >= **365 days** in the preceding 4 PYs.',
+          '**Exceptions (182-day test only):** Indian citizen leaving India for employment outside India or as crew of an Indian ship; Indian citizen / PIO visiting India (**120 days** instead of 60 days applies if Indian-source total income > ₹15 lakhs -> status becomes RNOR).',
+          '**Deemed Resident (`Sec. 6(1A)`):** Indian citizen with total Indian income > ₹15 lakhs who is not liable to tax in any other country is deemed **RNOR**.',
+          '**ROR vs. RNOR (`Sec. 6(6)`):** Resident becomes **ROR** only if satisfying BOTH additional conditions: Resident in >= **2 out of 10** preceding PYs AND stay >= **730 days** in **7** preceding PYs.'
+        ]
+      },
+      {
+        heading: 'Scope of Total Income (Section 5 Matrix)',
+        bullets: [
+          '**Indian Income (Received/Deemed Received or Accrued/Deemed Accrued in India):** Taxable for **ALL** (`ROR`, `RNOR`, and `Non-Resident`).',
+          '**Foreign Income Controlled from India:** Taxable for **ROR** and **RNOR**; **Not taxable** for Non-Resident.',
+          '**Other Foreign Income:** Taxable **only for ROR**; **Not taxable** for `RNOR` and `NR`.'
+        ]
+      }
+    ],
+    tip: 'Count **both** day of arrival into India and day of departure from India as days stayed in India! State the Scope Matrix neatly in a 3-column table (`ROR | RNOR | NR`) for full step marks.'
+  },
+  {
+    title: 'Capital Gains & Exemptions (Sections 45–55A, 54 Series)',
+    level: 'Intermediate',
+    subject: 'Paper-3A: Income-tax Law',
+    keywords: 'capital gains stcg ltcg sec 45 sec 48 sec 50c sec 54 54ec 54f indexation cii holding period 12 24 months transfer',
+    overview: 'Any profit or gain arising from the **transfer** of a **capital asset** effected in the Previous Year is chargeable to tax under the head **Capital Gains (`Section 45`)**, classified as Short-Term (`STCG`) or Long-Term (`LTCG`) based on holding period.',
+    sections: [
+      {
+        heading: 'Holding Period & Computation (Sections 2(42A) & 48)',
+        formula: 'Capital Gain = Full Value of Consideration − (Transfer Expenses + Cost of Acquisition + Cost of Improvement)',
+        bullets: [
+          '**12 Months Rule:** Listed securities (equity/preference/debentures), units of equity-oriented mutual funds, units of UTI, zero-coupon bonds -> Long-Term if held > **12 months**.',
+          '**24 Months Rule:** Unlisted shares, immovable property (land/building), and other capital assets -> Long-Term if held > **24 months**.',
+          '**Stamp Duty Value (`Sec. 50C`):** For land/building, if Stamp Duty Value > **110%** of declared sale consideration, Stamp Duty Value is taken as Full Value of Consideration.'
+        ]
+      },
+      {
+        heading: 'Key Exemptions (Sections 54, 54EC & 54F)',
+        bullets: [
+          '**Section 54 (Residential House -> Residential House):** Available to Individual/HUF on LTCG from transfer of residential house; invest capital gain in 1 residential house in India (1 yr before or 2 yrs after purchase / 3 yrs construction).',
+          '**Section 54EC (Land/Building -> Specified Bonds):** Invest LTCG within **6 months** in NHAI/REC/PFC/IRFC 5-year bonds (max limit **₹50 lakhs**).',
+          '**Section 54F (Any Long-Term Asset other than house -> Residential House):** Invest **Net Consideration** (proportionate exemption if partly invested); assessee must not own > 1 residential house on transfer date.'
+        ]
+      }
+    ],
+    tip: 'Always check whether **Section 54** requires investing **Capital Gain** while **Section 54F** requires investing **Net Sale Consideration** (`Exemption = LTCG × Amount Invested / Net Consideration`), and verify the **Capital Gains Account Scheme (CGAS)** deposit before the due date u/s 139(1)!'
+  },
+  {
+    title: 'TDS, TCS & Advance Tax Compliance',
+    level: 'Intermediate',
+    subject: 'Paper-3A: Income-tax Law',
+    keywords: 'tds tcs advance tax sec 192 194a 194c 194h 194i 194j 194ia 194q 206c 234b 234c threshold rates',
+    overview: 'Tax Deducted at Source (`TDS`) and Tax Collected at Source (`TCS`) collect tax at the point of payment/receipt, while **Advance Tax** (`Sec. 208`) requires taxpayers whose estimated tax liability exceeds ₹10,000 to pay tax in four quarterly instalments.',
+    sections: [
+      {
+        heading: 'High-Frequency TDS Sections & Rates',
+        bullets: [
+          '**Sec. 192 (Salary):** Slab rates on estimated annual income.',
+          '**Sec. 194A (Interest other than securities):** **10%** (threshold ₹40,000 / ₹50,000 for senior citizens for banks; ₹5,000 others).',
+          '**Sec. 194C (Contractors):** **1%** for Individual/HUF; **2%** for others (single payment > ₹30,000 or aggregate > ₹1,00,000).',
+          '**Sec. 194I (Rent):** **2%** for Plant & Machinery; **10%** for Land/Building/Furniture (threshold ₹2,40,000 p.a.).',
+          '**Sec. 194J (Professional / Technical Fees):** **2%** for Fees for Technical Services / Royalty for cinematography / Call centre; **10%** for Professional Services (threshold ₹30,000).',
+          '**Sec. 194-IA (Immovable Property):** **1%** where consideration or SDV >= **₹50,00,000**.'
+        ]
+      },
+      {
+        heading: 'Advance Tax Instalments (Section 211)',
+        bullets: [
+          'On or before **15th June:** At least **15%** of advance tax.',
+          'On or before **15th September:** At least **45%** (cumulative).',
+          'On or before **15th December:** At least **75%** (cumulative).',
+          'On or before **15th March:** **100%** of advance tax (44AD/44ADA presumptive taxpayers pay 100% by 15th March).'
+        ]
+      }
+    ],
+    tip: 'If the payee does **not furnish PAN (`Sec. 206AA`)**, TDS rate becomes higher of prescribed rate, rate in force, or **20%** (5% for Sec. 194-O/194Q). Also verify individual/HUF turnover limits (`₹1 Cr business / ₹50L profession` in preceding PY) for Sections 194A/194C/194H/194I/194J!'
+  },
+  {
+    title: 'GST: Time, Place & Value of Supply (Sections 12–15)',
+    level: 'Intermediate',
+    subject: 'Paper-3B: Goods and Services Tax',
+    keywords: 'time of supply place of supply value of supply sec 12 sec 13 sec 14 sec 15 transaction value subsidies discount rcm igst cgst sgst',
+    overview: 'Time of Supply (`Sec. 12–14`) determines **when** GST is payable, Place of Supply (`Sec. 10–13 IGST Act`) determines **whether** supply is Inter-State (IGST) or Intra-State (CGST+SGST), and Value of Supply (`Sec. 15`) determines **on what amount** GST is calculated.',
+    sections: [
+      {
+        heading: 'Time of Supply of Goods & Services (Sec. 12 & 13)',
+        bullets: [
+          '**Goods — Forward Charge (`Sec. 12(2)`):** Date of issue of invoice OR last date on which invoice ought to be issued u/s 31 (Note: No GST on advance received for supply of goods under forward charge via Notification 66/2017).',
+          '**Services — Forward Charge (`Sec. 13(2)`):** If invoice issued within 30 days -> earlier of **Invoice Date** or **Date of Payment**; if NOT issued within 30 days -> earlier of **Date of Provision of Service** or **Date of Payment**.',
+          '**Reverse Charge (RCM):** Goods (`Sec. 12(3)`) -> earliest of receipt of goods, payment date, or **31st day** from supplier invoice; Services (`Sec. 13(3)`) -> earlier of payment date or **61st day** from supplier invoice.'
+        ]
+      },
+      {
+        heading: 'Value of Supply (Section 15)',
+        formula: 'Taxable Value = Transaction Value + Sec. 15(2) Inclusions − Sec. 15(3) Eligible Discounts',
+        bullets: [
+          '**Inclusions (`Sec. 15(2)`):** Non-GST taxes/duties, supplier expenses paid by recipient, incidental expenses (packing, freight before delivery), interest/late fee/penalty for delayed payment (at receipt), and **non-government subsidies** directly linked to price.',
+          '**Exclusions (`Sec. 15(3)`):** Pre-supply discounts recorded in invoice; Post-supply discounts ONLY if agreed at/before supply + linked to invoice + recipient reverses proportionate ITC.'
+        ]
+      }
+    ],
+    tip: 'Check every subsidy carefully under `Sec. 15(2)(e)`: **Central/State Government subsidies** are EXCLUDED from taxable value, whereas **NGO/private/corporate subsidies** directly linked to price are INCLUDED!'
+  },
+  {
+    title: 'Cost of Capital (WACC), Capital Structure & Leverages',
+    level: 'Intermediate',
+    subject: 'Paper-6A: Financial Management',
+    keywords: 'cost of capital wacc kd ke kp kr capital structure net income noi mm approach leverages operating financial combined eps ebit',
+    overview: 'Financial Management financing decisions balance debt and equity using **Cost of Capital (`WACC`)**, **Capital Structure Theories** (`NI`, `NOI`, `Traditional`, `MM`), and **Leverage Analysis** (`DOL`, `DFL`, `DCL`) to maximise shareholders\' wealth.',
+    sections: [
+      {
+        heading: 'Specific Costs & WACC Formulas',
+        formula: 'WACC (Ko) = (Wd × Kd) + (Wp × Kp) + (We × Ke) + (Wr × Kr)',
+        bullets: [
+          '**Redeemable Debt (`Kd`):** `[ I(1 − t) + (RV − NP)/n ] ÷ [ (RV + NP)/2 ]`.',
+          '**Cost of Equity (`Ke`):** CAPM: `Rf + β(Rm − Rf)` OR Dividend Growth: `(D1 / P0) + g`.',
+          '**Weights:** Market Value weights reflect true economic opportunity cost better than Book Value weights (split retained earnings & equity proportionally when using Market Value).'
+        ]
+      },
+      {
+        heading: 'Operating, Financial & Combined Leverage',
+        bullets: [
+          '**Operating Leverage (`DOL`):** `Contribution ÷ EBIT` (measures business/fixed operating cost risk).',
+          '**Financial Leverage (`DFL`):** `EBIT ÷ [EBT − PD/(1−t)]` (measures financial/interest risk).',
+          '**Combined Leverage (`DCL`):** `DOL × DFL = Contribution ÷ EBT` (measures % change in EPS for 1% change in Sales).'
+        ]
+      }
+    ],
+    tip: 'Always convert Interest into **after-tax (`I × (1 − t)`)** when computing `Kd`, never double-count Retained Earnings separately in Market Value WACC, and compute `EBIT-EPS Indifference Point` by equating EPS under both financing plans!'
+  },
+  {
+    title: 'Working Capital Management & Capital Budgeting (NPV / IRR)',
+    level: 'Intermediate',
+    subject: 'Paper-6A: Financial Management',
+    keywords: 'working capital operating cycle npv irr payback profitability index capital budgeting cash flows depreciation tax shield',
+    overview: 'Investment Decisions (`Capital Budgeting`) evaluate long-term projects using discounted cash flow techniques (`NPV`, `IRR`, `PI`), while **Working Capital Management** balances liquidity and profitability across Receivables, Inventory, Payables, and Cash.',
+    sections: [
+      {
+        heading: 'Capital Budgeting Cash Flows & Criteria',
+        formula: 'NPV = Sum of PV of Future Cash Inflows − Initial Cash Outflow  |  CFAT = (PBT)(1−t) + Depreciation',
+        bullets: [
+          '**Relevant Cash Flows:** Incremental **after-tax** cash flows (ignore sunk costs; include opportunity costs & working capital introduced at Year 0 and released at project end).',
+          '**Decision Rules:** Accept if **NPV > 0**, **PI > 1**, or **IRR > Cost of Capital (`Ko`)**. If mutually exclusive projects conflict in ranking, prefer **NPV** (reinvestment assumption at `Ko`).'
+        ]
+      },
+      {
+        heading: 'Operating Cycle & Working Capital Estimation',
+        bullets: [
+          '**Operating Cycle (`Days`):** `RM Storage + WIP Conversion + FG Storage + Debtors Collection − Creditors Payment Period`.',
+          '**Cash Cost Basis:** Value WIP at 100% RM + 50% Labour/Overheads (unless specified), and value Finished Goods & Debtors at **Cost of Sales** (excluding depreciation on Cash Cost basis).'
+        ]
+      }
+    ],
+    tip: 'Don\'t forget to add back **Depreciation Tax Shield (`Dep × Tax Rate`)** when computing annual CFAT, and release **Working Capital + Salvage Value (adjusted for tax if block closes)** in the terminal year!'
+  },
+  {
+    title: 'Overheads, Activity-Based Costing (ABC) & Cost Sheet',
+    level: 'Intermediate',
+    subject: 'Paper-4: Cost and Management Accounting',
+    keywords: 'overheads absorption costing activity based costing abc cost driver cost pool cost sheet prime cost works cost cogs',
+    overview: 'Cost accumulation classifies expenses via a **Cost Sheet** and assigns indirect costs either through **Traditional Overhead Absorption** (primary/secondary distribution + machine/labour hour rates) or **Activity-Based Costing (ABC)** using specific cost drivers.',
+    sections: [
+      {
+        heading: 'Cost Sheet Hierarchy (ICAI Format)',
+        formula: 'Prime Cost -> Works/Factory Cost -> Cost of Production -> COGS -> Cost of Sales -> Sales',
+        bullets: [
+          '**Prime Cost:** Direct Material Consumed (`Op. RM + Purchases − Cl. RM`) + Direct Labour + Direct Expenses.',
+          '**Factory / Works Cost:** Prime Cost + Factory Overheads + Op. WIP − Cl. WIP.',
+          '**Cost of Production:** Works Cost + Quality Control + R&D + Admin OH (related to production) − Scrap Credit.',
+          '**Cost of Sales:** COP + Op. FG − Cl. FG + General Admin + Selling & Distribution Overheads.'
+        ]
+      },
+      {
+        heading: 'Activity-Based Costing (ABC) vs. Traditional Absorption',
+        bullets: [
+          '**Four Steps in ABC:** (1) Identify major activities, (2) Create homogeneous **Cost Pools**, (3) Select appropriate **Cost Drivers** (e.g., setups, purchase orders, inspections), (4) Assign overheads using `Cost Driver Rate × Activity Consumed`.',
+          '**Why ABC:** Eliminates cross-subsidisation where high-volume simple products over-absorb overheads and low-volume complex products are under-costed.'
+        ]
+      }
+    ],
+    tip: 'Show **Reciprocal Service Department Re-apportionment** clearly using **Simultaneous Equation**, **Repeated Distribution**, or **Trial & Error Method**, and always present Cost per Unit alongside Total Cost in Cost Sheet!'
+  },
+  {
+    title: 'Ind AS 109 (Financial Instruments) & Ind AS 115 / 116 (Revenue & Leases)',
+    level: 'Final',
+    subject: 'Paper-1: Financial Reporting',
+    keywords: 'ind as 109 ind as 115 ind as 116 financial instruments ecl amortized cost fvtpl fvoci revenue recognition 5 step lease rou liability',
+    overview: 'Ind AS 109, 115, and 116 represent the three highest-weightage Financial Reporting standards covering Financial Instruments (`Ind AS 109`), 5-Step Revenue Recognition (`Ind AS 115`), and Single On-Balance-Sheet Lessee Accounting (`Ind AS 116`).',
+    sections: [
+      {
+        heading: 'Ind AS 109 — Classification & Impairment (ECL)',
+        bullets: [
+          '**Financial Assets (Business Model + SPPI Test):** (1) **Amortised Cost** (`Hold to Collect` + SPPI), (2) **FVOCI** (`Hold to Collect & Sell` + SPPI, or irrevocable election for non-trading equity), (3) **FVTPL** (residual / held for trading).',
+          '**Compound Financial Instruments:** Split convertible bonds into **Liability Component** (PV of contractual cash flows at market rate for non-convertible debt) and **Equity Component** (residual).',
+          '**Expected Credit Loss (`ECL`):** 12-month ECL (Stage 1) -> Lifetime ECL on significant credit risk increase (Stage 2/3); Simplified approach uses Lifetime ECL for trade receivables.'
+        ]
+      },
+      {
+        heading: 'Ind AS 115 (5-Step Revenue Model) & Ind AS 116 (Leases)',
+        bullets: [
+          '**Ind AS 115 Five Steps:** (1) Identify Contract, (2) Identify Performance Obligations (`PO`), (3) Determine Transaction Price (variable consideration, significant financing component), (4) Allocate Price based on Standalone Selling Price, (5) Recognise Revenue **over time** or at a **point in time** when control transfers.',
+          '**Ind AS 116 (Lessee):** Recognise **Right-of-Use (ROU) Asset** + **Lease Liability** (at PV of lease payments discounted at implicit rate/IBR), depreciating ROU and unwinding interest via effective interest method (exemptions: <= 12 months short-term or low-value assets).'
+        ]
+      }
+    ],
+    tip: 'In **Ind AS 109** compound instrument & loan modification problems, prepare a complete **Effective Interest Rate (`EIR`) Amortisation Table** (`Opening | Interest @ EIR | Cash Paid | Closing`) year-by-year so every journal entry is verified.'
+  },
+  {
+    title: 'Transfer Pricing, International Taxation & DTAA (Final Paper 4)',
+    level: 'Final',
+    subject: 'Paper-4: Direct Tax Laws and International Taxation',
+    keywords: 'transfer pricing arm length price alp sec 92 associated enterprise international taxation dtaa sec 90 91 pe permanent establishment equalization',
+    overview: 'International Taxation governs cross-border income (`Non-Resident Taxation`, `DTAA Relief Sec. 90/91`), while **Transfer Pricing (`Sections 92–92F`)** mandates that international transactions (and Specified Domestic Transactions) between **Associated Enterprises (`AE`)** be priced at the **Arm\'s Length Price (`ALP`)**.',
+    sections: [
+      {
+        heading: 'Transfer Pricing Methods & Safe Harbours (Sec. 92C)',
+        bullets: [
+          '**Five Methods + Other Method:** (1) Comparable Uncontrolled Price (**CUP**), (2) Resale Price Method (**RPM**), (3) Cost Plus Method (**CPM**), (4) Profit Split Method (**PSM**), (5) Transactional Net Margin Method (**TNMM**), plus Rule 10AB.',
+          '**Range & Tolerance Band:** Where > 5 comparables exist, apply **35th to 65th percentile** range (`median` if outside); otherwise arithmetic mean with **1% (wholesale trading) / 3% (others)** tolerance band.',
+          '**Secondary Adjustment (`Sec. 92CE`):** Excess money arising from primary adjustment > ₹1 crore not repatriated within 90 days is treated as a **deemed loan** attracting imputed interest.'
+        ]
+      },
+      {
+        heading: 'Double Taxation Relief (Sections 90 & 91)',
+        bullets: [
+          '**Bilateral Relief (`Sec. 90`):** Apply **DTAA** vs. Income-tax Act — whichever is **more beneficial** to the assessee prevails.',
+          '**Unilateral Relief (`Sec. 91`):** Where no DTAA exists, a Resident in India gets deduction equal to **lower of Indian rate of tax or Foreign rate of tax** on doubly taxed foreign income.'
+        ]
+      }
+    ],
+    tip: 'Notice in **Sec. 92(3)** that Transfer Pricing provisions **never apply if they reduce total income taxable in India** or increase loss! Always test the directional tax impact before proposing a downward adjustment.'
+  },
+  {
+    title: 'Financial Statements of Not-for-Profit Organisations (NPO) & Bills of Exchange',
+    level: 'Foundation',
+    subject: 'Paper-1: Accounting',
+    keywords: 'npo not for profit receipts payments income expenditure subscription fund accounting bills of exchange promissory note dishonour noting charges',
+    overview: 'Not-for-Profit Organisations (`NPOs`) prepare a Receipts & Payments A/c (cash summary), Income & Expenditure A/c (accrual surplus/deficit), and Balance Sheet; **Bills of Exchange** govern negotiable credit instruments (`Negotiable Instruments Act, 1881`) and their accounting upon honour, discounting, endorsement, or dishonour.',
+    sections: [
+      {
+        heading: 'NPO Core Statements & Adjustments',
+        bullets: [
+          '**Receipts & Payments vs. Income & Expenditure:** R&P records all cash/bank receipts & payments (capital + revenue, any period); I&E mirrors P&L on **accrual basis** (revenue items for **current year only** -> Surplus/Deficit added to Capital Fund).',
+          '**Subscription Account:** `Current Year Subscription = Cash Received + Closing Outstanding − Opening Outstanding + Opening Advance − Closing Advance`.',
+          '**Specific Funds:** Donations/incomes/expenses relating to a specific fund (e.g., Prize Fund, Tournament Fund) are adjusted directly inside that Fund on the Liability side (if fund turns negative, excess is debited to I&E).'
+        ]
+      },
+      {
+        heading: 'Bills of Exchange Accounting',
+        bullets: [
+          '**Due Date:** Bill Term + **3 Days of Grace** (if due date falls on public holiday -> preceding business day; emergency holiday -> succeeding day).',
+          '**Dishonour & Noting Charges:** Recoverable from the **Drawee (`Acceptor`)** regardless of whether the bill was retained, discounted, sent for collection, or endorsed.'
+        ]
+      }
+    ],
+    tip: 'Prepare **T-accounts for Subscription A/c and Consumable Stores (Creditors + Stock)** in NPO questions to avoid sign errors between opening/closing outstanding and advances!'
+  },
+  {
+    title: 'Theory of Demand, Supply & Price Determination in Markets',
+    level: 'Foundation',
+    subject: 'Paper-4: Business Economics',
+    keywords: 'demand supply elasticity price determination perfect competition monopoly monopolistic oligopoly kinked demand equilibrium',
+    overview: 'Microeconomics analyses consumer behaviour via Law of Demand & Elasticity, producer behaviour via Cost & Production functions, and **Price Determination (`MR = MC`)** across Perfect Competition, Monopoly, Monopolistic Competition, and Oligopoly.',
+    sections: [
+      {
+        heading: 'Elasticity Formulas & Market Equilibria',
+        formula: 'Profit Maximisation Condition (All Markets): MR = MC  and  MC cuts MR from below',
+        bullets: [
+          '**Price Elasticity of Demand (`Ed`):** `% Change in Quantity Demanded ÷ % Change in Price`; Arc Elasticity `[(Q2−Q1)/(Q2+Q1)] × [(P2+P1)/(P2−P1)]`.',
+          '**Perfect Competition:** Large buyers/sellers, homogeneous product, firm is **Price Taker (`AR = MR = Price`)**; earns **normal profit only (`AR = LAC`)** in long run.',
+          '**Monopoly & Monopolistic Competition:** Downward-sloping AR & MR (`AR > MR`); **Price Discrimination** in monopoly works when elasticities differ across sub-markets (`MR1 = MR2 = MC`).',
+          '**Oligopoly:** Interdependence -> Sweezy\'s **Kinked Demand Curve** (upper segment elastic, lower segment inelastic -> price rigidity).'
+        ]
+      }
+    ],
+    tip: 'Memorise the **Short-Run Shut-Down Point (`P < AVC`)** and remember that in **Monopolistic Competition**, firms earn normal profit in the long run while operating with **excess capacity**.'
   }
 ];
 
@@ -545,13 +949,18 @@ export const DoubtDecoderModule = {
       subjects.forEach(sub => {
         (sub.chapters || []).forEach(ch => {
           chapterMetaById.set(ch.id, { name: ch.name, subject: sub.subject, level, weightage: ch.weightage });
+          const cleanNotes = stripHtml(ch.notes);
           const chKey = `ch::${level}::${ch.id}`;
           if (!seenKeys.has(chKey)) {
             seenKeys.add(chKey);
-            const cleanNotes = stripHtml(ch.notes);
             const unitNames = (ch.units || []).map(u => u.name).filter(Boolean).join(', ');
             const illustrations = ch.illustrations || [];
             const illusText = illustrations.map(ill => `${ill.q} ${ill.a}`).join(' ');
+
+            const unitDetails = (ch.units || []).map(u => ({
+              name: u.name,
+              notes: stripHtml(u.notes)
+            })).filter(u => u.name);
 
             docs.push({
               id: chKey,
@@ -564,6 +973,7 @@ export const DoubtDecoderModule = {
               keywords: `${ch.name} ${unitNames} ${sub.subject}`,
               summary: cleanNotes || `Core chapter in ${sub.subject} (CA ${level}).`,
               unitNames,
+              unitDetails,
               pdfUrls: ch.pdfUrls || [],
               illustrations,
               illusText
@@ -578,6 +988,7 @@ export const DoubtDecoderModule = {
             seenKeys.add(unitKey);
 
             const unitNotes = stripHtml(unit.notes || ch.notes);
+            const allChapterUnits = (ch.units || []).map(u => ({ name: u.name, notes: stripHtml(u.notes) })).filter(u => u.name);
             docs.push({
               id: unitKey,
               chapterId: ch.id,
@@ -589,6 +1000,8 @@ export const DoubtDecoderModule = {
               priority: ch.weightage || 'Medium',
               keywords: `${unitName} ${ch.name} ${sub.subject}`,
               summary: unitNotes || stripHtml(ch.notes),
+              chapterNotes: cleanNotes,
+              unitDetails: allChapterUnits,
               pdfUrls: unit.url ? [unit.url, ...(ch.pdfUrls || [])] : (ch.pdfUrls || []),
               illustrations: ch.illustrations || []
             });
@@ -887,23 +1300,47 @@ export const DoubtDecoderModule = {
     return blocks;
   },
 
-  findRelevantIllustration(illustrations, queryText) {
-    if (!Array.isArray(illustrations) || illustrations.length === 0) return null;
+  findRelevantIllustrations(illustrations, queryText, maxCount = 3) {
+    if (!Array.isArray(illustrations) || illustrations.length === 0) return [];
     const cleaned = this.extractKeywords(queryText);
     const tokens = cleaned.split(/\s+/).filter(t => t.length >= 3 && !GENERIC_TOKENS.has(t));
-    if (tokens.length === 0) return null;
+    if (tokens.length === 0) return illustrations.slice(0, maxCount);
 
-    let best = null;
-    let bestHits = 0;
-    illustrations.forEach(ill => {
+    const scored = illustrations.map(ill => {
       const hay = `${ill.q || ''} ${ill.a || ''}`.toLowerCase();
       const hits = tokens.filter(t => hay.includes(t)).length;
-      if (hits > bestHits) {
-        bestHits = hits;
-        best = ill;
-      }
+      return { ill, hits };
     });
-    return bestHits > 0 ? best : null;
+
+    const matched = scored.filter(s => s.hits > 0).sort((a, b) => b.hits - a.hits).map(s => s.ill);
+    return matched.slice(0, maxCount);
+  },
+
+  cleanPdfNoise(text) {
+    return String(text || '')
+      .replace(/©\s*The\s*Institute\s*of\s*Chartered\s*Accountants\s*of\s*India/gi, ' ')
+      .replace(/SUGGESTED\s+ANSWERS?\s*:?\s*[A-Z\s&-]{0,40}/gi, ' ')
+      .replace(/PAPER\s*[–-]\s*\d+\s*:\s*[A-Za-z\s,&-]+/gi, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  },
+
+  trimToCleanBoundary(slice) {
+    let s = String(slice || '').trim();
+    // Avoid starting mid-word if there's an early space
+    if (s.length > 80 && !/^[A-Z0-9(\[]/.test(s)) {
+      const firstSpace = s.indexOf(' ');
+      if (firstSpace > 0 && firstSpace < 24) s = s.slice(firstSpace + 1).trim();
+    }
+    // End cleanly at sentence boundary or last space
+    const lastPeriod = s.lastIndexOf('.');
+    if (lastPeriod > s.length * 0.65) {
+      s = s.slice(0, lastPeriod + 1).trim();
+    } else {
+      const lastSpace = s.lastIndexOf(' ');
+      if (lastSpace > s.length * 0.7) s = s.slice(0, lastSpace).trim() + '...';
+    }
+    return s;
   },
 
   searchUploadedMaterials(queryText) {
@@ -973,13 +1410,13 @@ export const DoubtDecoderModule = {
   },
 
   splitPdfPassages(text, sourceLabel, kindLabel) {
-    const clean = String(text || '').replace(/\s+/g, ' ').trim();
+    const clean = this.cleanPdfNoise(text);
     if (clean.length < 40) return [];
     const chunks = [];
-    const step = 650;
-    const width = 820;
+    const step = 750;
+    const width = 980;
     for (let pos = 0; pos < clean.length && chunks.length < 48; pos += step) {
-      const excerpt = clean.slice(pos, pos + width).trim();
+      const excerpt = this.trimToCleanBoundary(clean.slice(pos, pos + width));
       if (excerpt.length >= 40) {
         chunks.push({ sourceLabel, kindLabel, excerpt });
       }
@@ -1134,28 +1571,41 @@ export const DoubtDecoderModule = {
   async searchExternalReference(queryText) {
     if (typeof fetch !== 'function') return null;
     const cleaned = this.extractKeywords(queryText);
-    const searchQ = encodeURIComponent(`${cleaned} accounting OR finance OR tax OR law`);
     const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-    const timer = controller ? setTimeout(() => controller.abort(), 3200) : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 3500) : null;
 
-    try {
-      const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${searchQ}&srlimit=3&format=json&origin=*`;
+    const queryTokens = cleaned.split(/\s+/).filter(t => t.length >= 3 && !GENERIC_TOKENS.has(t));
+
+    const trySearch = async (term) => {
+      const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(term)}&srlimit=4&format=json&origin=*`;
       const res = await fetch(searchUrl, controller ? { signal: controller.signal } : undefined);
       if (!res.ok) return null;
       const data = await res.json();
-      const firstTitle = data?.query?.search?.[0]?.title;
-      if (!firstTitle) return null;
+      const results = data?.query?.search || [];
+      if (results.length === 0) return null;
 
-      const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(firstTitle)}`;
+      // Pick the first title that matches at least one key token cleanly
+      const bestHit = results.find(r => {
+        const hay = `${r.title || ''} ${r.snippet || ''}`.toLowerCase();
+        return queryTokens.length === 0 || queryTokens.some(t => hay.includes(t));
+      }) || results[0];
+
+      const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(bestHit.title)}`;
       const sumRes = await fetch(summaryUrl, controller ? { signal: controller.signal } : undefined);
       if (!sumRes.ok) return null;
       const sumData = await sumRes.json();
       if (!sumData?.extract) return null;
 
       return {
-        title: sumData.title || firstTitle,
+        title: sumData.title || bestHit.title,
         extract: sumData.extract
       };
+    };
+
+    try {
+      const first = await trySearch(cleaned || queryText);
+      if (first) return first;
+      return await trySearch(`${cleaned} accounting`);
     } catch (e) {
       return null;
     } finally {
@@ -1179,16 +1629,12 @@ export const DoubtDecoderModule = {
       this.searchPyqRtpMtpAndAnswers(queryText, primary)
     ]);
 
-    const hasRichLocalAnswer = Boolean(
-      (primary && (primary.kind === 'concept' || primary.kind === 'uploaded' || primary.kind === 'question')) ||
-      uploadedExcerpts.length > 0 ||
-      pdfExcerpts.length > 0 ||
-      paperMatches.length > 0
-    );
+    const uploadedLength = uploadedExcerpts.reduce((sum, u) => sum + (u.excerpt?.length || 0), 0);
+    const hasDetailedCard = Boolean(primary && (primary.kind === 'concept' || uploadedLength >= 350));
 
-    // Avoid external fallback if query cites a specific unverified section/standard number with 0 local/PYQ hits
+    // Fetch clean detailed explanation externally when topic lacks a full multi-section local card
     const citesSpecificNumber = /\b(section|sec|rule|clause|para|regulation)\s*\d+\b/i.test(queryText);
-    const externalRef = (hasRichLocalAnswer || (citesSpecificNumber && rankedMatches.length === 0 && paperMatches.length === 0))
+    const externalRef = (hasDetailedCard || (citesSpecificNumber && rankedMatches.length === 0 && paperMatches.length === 0))
       ? null
       : await this.searchExternalReference(queryText);
 
@@ -1204,15 +1650,20 @@ export const DoubtDecoderModule = {
     }
 
     if (rankedMatches.length === 0 && paperMatches.length > 0) {
-      const lines = paperMatches.map(m => `*   **[${m.sourceLabel}]:** ${m.excerpt}`);
-      return [
+      const blocks = [
         '### 🤖 AI Mentor Answer',
-        `#### 📝 From ICAI PYQ, RTP, MTP & Suggested Answers\n${lines.join('\n')}`,
+        ...(externalRef ? [`#### Overview of ${externalRef.title}\n${externalRef.extract}`, '---'] : []),
+        `#### 📝 From ICAI PYQ, RTP, MTP & Suggested Answers\n${paperMatches.map(m => `*   **[${m.sourceLabel}]:** ${m.excerpt}`).join('\n')}`,
         '---\n*✨ Generated by CA TUTOR JS AI Mentor.*'
-      ].join('\n\n');
+      ];
+      return blocks.join('\n\n');
     }
 
     const extraBlocks = [];
+
+    if (externalRef && primary && (primary.kind === 'chapter' || primary.kind === 'unit')) {
+      extraBlocks.push(`#### 📘 Detailed Concept Explanation (${externalRef.title})\n${externalRef.extract}`);
+    }
 
     if (uploadedExcerpts.length > 0) {
       const lines = uploadedExcerpts.map(u => `*   **${u.title}** (${u.parentChapter}): ${u.excerpt}`);
@@ -1227,10 +1678,6 @@ export const DoubtDecoderModule = {
     if (paperMatches.length > 0) {
       const lines = paperMatches.map(m => `*   **[${m.sourceLabel}]:** ${m.excerpt}`);
       extraBlocks.push(`#### 📝 From ICAI PYQ, RTP, MTP & Suggested Answers\n${lines.join('\n')}`);
-    }
-
-    if (externalRef) {
-      extraBlocks.push(`#### 📘 Detailed Explanation (${externalRef.title})\n${externalRef.extract}`);
     }
 
     if (extraBlocks.length === 0) return baseText;
@@ -1274,7 +1721,7 @@ export const DoubtDecoderModule = {
         `### 🤖 AI Mentor Answer`,
         `#### 📄 From Your Uploaded Study Material: ${primary.title}\n**Chapter:** ${primary.parentChapter} · **Subject:** ${primary.subject}`,
         '---',
-        `#### Study Material Extract\n${primary.summary}`
+        `#### Detailed Study Extract\n${primary.summary}`
       ];
     } else if (primary.kind === 'unit' || primary.kind === 'chapter') {
       const priorityBadge = primary.priority === 'High' ? '🟢 High Weightage' : primary.priority === 'Low' ? '🔴 Low Weightage' : '🟡 Medium Weightage';
@@ -1284,14 +1731,27 @@ export const DoubtDecoderModule = {
         '---',
         `#### Concept Overview\n${primary.summary}`
       ];
-      if (primary.unitNames) {
-        parts.push(`#### Syllabus Units Covered\n${primary.unitNames.split(',').map(u => `*   ${u.trim()}`).join('\n')}`);
+      if (primary.chapterNotes && primary.chapterNotes !== primary.summary) {
+        parts.push(`#### Chapter Scope & Core Framework\n${primary.chapterNotes}`);
       }
-      const matchedIllus = this.findRelevantIllustration(primary.illustrations, queryText);
-      if (matchedIllus) {
+      if (primary.unitDetails && primary.unitDetails.length > 0) {
+        const unitLines = primary.unitDetails.slice(0, 6).map(u =>
+          u.notes ? `*   **${u.name}:** ${u.notes}` : `*   **${u.name}**`
+        );
+        parts.push(`#### Key Syllabus Units & Coverage\n${unitLines.join('\n')}`);
+      } else if (primary.unitNames) {
+        parts.push(`#### Key Syllabus Units Covered\n${primary.unitNames.split(',').map(u => `*   ${u.trim()}`).join('\n')}`);
+      }
+      const matchedIllus = this.findRelevantIllustrations(primary.illustrations, queryText, 3);
+      if (matchedIllus.length > 0) {
         parts.push('---');
-        parts.push(`#### 💡 Practical Illustration\n*   **Question:** ${matchedIllus.q}\n*   **Solution:** ${matchedIllus.a}`);
+        const illusBlocks = matchedIllus.map((ill, idx) =>
+          `**Example ${idx + 1}: ${ill.q}**\n*   **Solution:** ${ill.a}`
+        );
+        parts.push(`#### 💡 Practical Illustrations from ICAI Study Material\n${illusBlocks.join('\n\n')}`);
       }
+      parts.push('---');
+      parts.push(`#### 💡 CA Exam Tip\n> Structure answers for **${primary.title}** with clear section/standard references in bold headings, show step-by-step working notes for every computation, and revise past PYQ/RTP/MTP adjustments carefully.`);
     } else if (primary.kind === 'question') {
       parts = [
         `### 🤖 AI Mentor Answer`,
