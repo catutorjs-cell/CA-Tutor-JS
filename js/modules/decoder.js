@@ -1,17 +1,57 @@
-// CA JS Doubt Decoder Module — Powered by Fuse.js Local CA Knowledge Search (No API Key Required)
+// CA JS Doubt Decoder Module — Searches Study Material, Uploaded Notes, PYQ, RTP, MTP & Suggested Answers (No API Key Required)
 import Fuse from '../vendor/fuse.mjs';
 import { State } from '../state.js';
 import { SYLLABUS_DATA, MOCK_QUESTIONS, MOCK_PAPERS } from '../seedData.js';
+import { PyqMtpModule } from './pyq_mtp.js';
+
+const VALID_ICAI_SA = new Set([
+  200, 210, 220, 230, 240, 250, 260, 265, 299,
+  300, 315, 320, 330, 402, 450,
+  500, 501, 505, 510, 520, 530, 540, 550, 560, 570, 580,
+  600, 610, 620,
+  700, 701, 705, 706, 710, 720,
+  800, 805, 810
+]);
+
+const VALID_ICAI_AS = new Set([
+  1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15, 16,
+  17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29
+]);
+const WITHDRAWN_ICAI_AS = new Map([
+  [6, 'AS 6 (Depreciation Accounting) was omitted and merged into **AS 10 (Property, Plant and Equipment)**.'],
+  [8, 'AS 8 (Accounting for Research & Development) was withdrawn and superseded by **AS 26 (Intangible Assets)**.'],
+  [30, 'AS 30 (Financial Instruments: Recognition and Measurement) was withdrawn by ICAI.'],
+  [31, 'AS 31 (Financial Instruments: Presentation) was withdrawn by ICAI.'],
+  [32, 'AS 32 (Financial Instruments: Disclosures) was withdrawn by ICAI.']
+]);
+
+const VALID_ICAI_IND_AS = new Set([
+  1, 2, 7, 8, 10, 12, 16, 19, 20, 21, 23, 24, 27, 28, 29,
+  32, 33, 34, 36, 37, 38, 40, 41,
+  101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114, 115, 116, 117
+]);
+
+const VALID_OTHER_ENGAGEMENT_STDS = {
+  SQC: new Set([1]),
+  SRE: new Set([2400, 2410]),
+  SAE: new Set([3400, 3402, 3420]),
+  SRS: new Set([4400, 4410])
+};
 
 const STOP_WORDS = new Set([
   'what', 'is', 'are', 'was', 'were', 'how', 'does', 'do', 'did', 'why', 'when', 'where',
   'explain', 'define', 'describe', 'tell', 'me', 'about', 'the', 'a', 'an', 'of', 'in',
-  'on', 'for', 'to', 'with', 'by', 'under', 'and', 'or', 'can', 'you', 'please', 'give'
+  'on', 'for', 'to', 'with', 'by', 'under', 'and', 'or', 'can', 'you', 'please', 'give',
+  'difference', 'between', 'meaning', 'example', 'examples', 'types', 'type', 'features',
+  'objectives', 'importance', 'write', 'short', 'note', 'notes', 'question', 'questions',
+  'answer', 'answers', 'suggested', 'pyq', 'rtp', 'mtp', 'study', 'material', 'syllabus'
 ]);
 
 const GENERIC_TOKENS = new Set([
   'accounting', 'standard', 'standards', 'act', 'law', 'laws', 'tax', 'taxation',
-  'audit', 'financial', 'management', 'chapter', 'unit', 'paper', 'system', 'rules'
+  'audit', 'financial', 'management', 'chapter', 'unit', 'paper', 'system', 'rules',
+  'method', 'methods', 'section', 'provision', 'provisions', 'statement', 'statements',
+  'company', 'companies', 'business', 'value', 'valuation', 'cost', 'costing', 'account', 'accounts'
 ]);
 
 const CA_KNOWLEDGE_CARDS = [
@@ -658,12 +698,104 @@ export const DoubtDecoderModule = {
     return tokens.length > 0 ? tokens.join(' ') : String(queryText || '').trim();
   },
 
+  validateCaQuery(queryText) {
+    const text = String(queryText || '').trim();
+    if (!text) return null;
+
+    // 1. Validate Ind AS references first (before plain AS check)
+    const indAsMatches = [...text.matchAll(/\bInd[\s-]*AS[\s-]*(\d+)\b/gi)];
+    for (const m of indAsMatches) {
+      const num = parseInt(m[1], 10);
+      if (!VALID_ICAI_IND_AS.has(num)) {
+        const prefix = num >= 100 ? '101–117' : '1–41';
+        return {
+          valid: false,
+          code: `Ind AS ${num}`,
+          message: `This is not a valid ICAI question — **there is no Ind AS ${num}** notified under Indian Accounting Standards.`,
+          suggestion: `Valid Ind AS numbers are within **Ind AS ${prefix}** (for example: Ind AS 1, 2, 7, 12, 16, 19, 36, 37, 38, 103, 109, 110, 115, 116).`
+        };
+      }
+    }
+
+    // 2. Validate SA (Standards on Auditing) references
+    const saMatches = [...text.matchAll(/\bSA[\s-]*(\d+)\b/gi)];
+    for (const m of saMatches) {
+      const num = parseInt(m[1], 10);
+      if (!VALID_ICAI_SA.has(num)) {
+        const seriesStart = Math.floor(num / 100) * 100;
+        const nearby = [...VALID_ICAI_SA].filter(n => Math.floor(n / 100) * 100 === seriesStart).map(n => `SA ${n}`);
+        const nearbyNote = nearby.length > 0
+          ? `Valid ICAI Standards in the **${seriesStart}-series** are: **${nearby.join(', ')}**.`
+          : `Valid ICAI Standards on Auditing fall in series **SA 200–299, 300–450, 500–580, 600–620, 700–720, and 800–810**.`;
+        return {
+          valid: false,
+          code: `SA ${num}`,
+          message: `This is not a valid ICAI question — **there is no SA ${num}** in the ICAI Standards on Auditing.`,
+          suggestion: nearbyNote
+        };
+      }
+    }
+
+    // 3. Validate plain AS (Accounting Standards) references (skip Ind AS matches)
+    const cleanedNoInd = text.replace(/\bInd[\s-]*AS[\s-]*\d+\b/gi, ' ');
+    const asMatches = [...cleanedNoInd.matchAll(/\bAS[\s-]*(\d+)\b/gi)];
+    for (const m of asMatches) {
+      const num = parseInt(m[1], 10);
+      if (WITHDRAWN_ICAI_AS.has(num)) {
+        return {
+          valid: false,
+          code: `AS ${num}`,
+          message: `**AS ${num}** is no longer an active ICAI Accounting Standard.`,
+          suggestion: WITHDRAWN_ICAI_AS.get(num)
+        };
+      }
+      if (!VALID_ICAI_AS.has(num)) {
+        return {
+          valid: false,
+          code: `AS ${num}`,
+          message: `This is not a valid ICAI question — **there is no AS ${num}** in ICAI Accounting Standards.`,
+          suggestion: `Active ICAI Accounting Standards are **AS 1–5, 7, 9–29** (e.g., AS 2, AS 3, AS 10, AS 13, AS 16, AS 19, AS 26, AS 29).`
+        };
+      }
+    }
+
+    // 4. Validate SQC, SRE, SAE, SRS references
+    for (const [prefix, validSet] of Object.entries(VALID_OTHER_ENGAGEMENT_STDS)) {
+      const re = new RegExp(`\\b${prefix}[\\s-]*(\\d+)\\b`, 'gi');
+      for (const m of text.matchAll(re)) {
+        const num = parseInt(m[1], 10);
+        if (!validSet.has(num)) {
+          return {
+            valid: false,
+            code: `${prefix} ${num}`,
+            message: `This is not a valid ICAI question — **there is no ${prefix} ${num}** issued by ICAI.`,
+            suggestion: `Valid **${prefix}** standards in ICAI are: **${[...validSet].map(n => `${prefix} ${n}`).join(', ')}**.`
+          };
+        }
+      }
+    }
+
+    return { valid: true };
+  },
+
+  formatInvalidQuestionAnswer(validation) {
+    return [
+      '### 🤖 AI Mentor Answer',
+      `#### ⚠️ Not a Correct / Valid ICAI Question (${validation.code})\n${validation.message}`,
+      validation.suggestion ? `#### ✅ Valid ICAI References\n*   ${validation.suggestion}\n*   Please check the standard number and ask again.` : '',
+      '---\n*✨ Generated by CA TUTOR JS AI Mentor.*'
+    ].filter(Boolean).join('\n\n');
+  },
+
   searchKnowledge(queryText) {
     const { fuse } = this.getSearchEngine();
     const userLevel = State.user?.examLevel || 'Intermediate';
     const cleaned = this.extractKeywords(queryText);
     const queryTokens = cleaned.split(/\s+/).filter(Boolean);
     const specificTokens = queryTokens.filter(t => !GENERIC_TOKENS.has(t));
+    const numericCodes = [...String(queryText || '').matchAll(/\b\d{2,4}\b/g)]
+      .map(m => m[0])
+      .filter(n => !/^20(2[0-9]|1[0-9])$/.test(n)); // Exclude exam years like 2025/2013 unless part of specific match
 
     const candidateHits = new Map();
     const collectHits = (hits) => {
@@ -700,6 +832,12 @@ export const DoubtDecoderModule = {
         ? true
         : specificTokens.some(tok => titleAndKw.includes(tok) || haystack.includes(tok));
 
+      // If user explicitly asked about a numeric section/standard code (e.g. 750 or 999),
+      // require exact token-boundary match so bogus numbers don't match substrings like "1999".
+      const numberMatched = numericCodes.length === 0
+        ? true
+        : numericCodes.some(num => new RegExp(`\\b${num}\\b`).test(haystack));
+
       const coverage = queryTokens.length > 0 ? matchedCount / queryTokens.length : 0;
       const titleCoverage = queryTokens.length > 0 ? titleKwMatches / queryTokens.length : 0;
       const exactPhraseBonus = titleAndKw.includes(cleaned) ? 0.35 : 0;
@@ -708,7 +846,7 @@ export const DoubtDecoderModule = {
       const fuseSim = Math.max(0, 1 - (hit.score ?? 0.5));
 
       const relevance = (titleCoverage * 0.45) + (coverage * 0.25) + (fuseSim * 0.20) + exactPhraseBonus + levelBonus + kindBonus;
-      return { item, relevance, specificMatched, titleCoverage };
+      return { item, relevance, specificMatched: specificMatched && numberMatched, titleCoverage };
     });
 
     return ranked
@@ -792,38 +930,205 @@ export const DoubtDecoderModule = {
       .map(h => h.item);
   },
 
+  async extractPdfText(url, maxPages = 16) {
+    if (typeof window === 'undefined' || !window.pdfjsLib || !url) return '';
+    if (this._pdfTextCache.has(url)) return this._pdfTextCache.get(url);
+
+    const readDoc = async (disableWorker) => {
+      if (!disableWorker) {
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+      }
+      const encoded = url.startsWith('http') ? url : encodeURI(url);
+      const pdf = await window.pdfjsLib.getDocument({ url: encoded, disableWorker }).promise;
+      const limit = Math.min(pdf.numPages || 0, maxPages);
+      const pages = [];
+      for (let i = 1; i <= limit; i++) {
+        const page = await pdf.getPage(i);
+        const tc = await page.getTextContent();
+        const line = tc.items.map(it => it.str).join(' ').replace(/\s+/g, ' ').trim();
+        if (line) pages.push(line);
+      }
+      return pages.join('\n').trim();
+    };
+
+    const task = (async () => {
+      try {
+        const txt = await readDoc(false);
+        this._pdfTextCache.set(url, txt);
+        return txt;
+      } catch (e) {
+        try {
+          const txt = await readDoc(true);
+          this._pdfTextCache.set(url, txt);
+          return txt;
+        } catch (err2) {
+          this._pdfTextCache.set(url, '');
+          return '';
+        }
+      }
+    })();
+
+    const timeout = new Promise(res => setTimeout(() => res(''), 5500));
+    return Promise.race([task, timeout]);
+  },
+
+  splitPdfPassages(text, sourceLabel, kindLabel) {
+    const clean = String(text || '').replace(/\s+/g, ' ').trim();
+    if (clean.length < 40) return [];
+    const chunks = [];
+    const step = 650;
+    const width = 820;
+    for (let pos = 0; pos < clean.length && chunks.length < 48; pos += step) {
+      const excerpt = clean.slice(pos, pos + width).trim();
+      if (excerpt.length >= 40) {
+        chunks.push({ sourceLabel, kindLabel, excerpt });
+      }
+    }
+    return chunks;
+  },
+
   async searchSameOriginPdf(primary, queryText) {
-    if (typeof window === 'undefined' || !window.pdfjsLib) return [];
     const urls = (primary?.pdfUrls || []).filter(u => u && (u.startsWith('./') || u.startsWith('/')));
     if (urls.length === 0) return [];
 
-    const url = urls[0];
-    try {
-      let text = this._pdfTextCache.get(url);
-      if (!text) {
-        window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        const pdf = await window.pdfjsLib.getDocument(url).promise;
-        const maxPages = Math.min(pdf.numPages, 15);
-        const pages = [];
-        for (let i = 1; i <= maxPages; i++) {
-          const page = await pdf.getPage(i);
-          const tc = await page.getTextContent();
-          pages.push(tc.items.map(it => it.str).join(' '));
-        }
-        text = pages.join('\n').replace(/\s+/g, ' ').trim();
-        this._pdfTextCache.set(url, text);
+    const text = await this.extractPdfText(urls[0], 15);
+    if (!text) return [];
+    const chunks = this.splitPdfPassages(text, primary.title || 'Syllabus PDF', 'Study Material');
+    if (chunks.length === 0) return [];
+    const pdfFuse = new Fuse(chunks, { includeScore: true, ignoreLocation: true, threshold: 0.45, keys: ['excerpt'] });
+    const cleaned = this.extractKeywords(queryText);
+    return pdfFuse.search(cleaned || queryText, { limit: 2 }).map(h => h.item.excerpt);
+  },
+
+  selectCandidatePapers(queryText, primary) {
+    const userLevel = primary?.level || State.user?.examLevel || 'Intermediate';
+    const targetSubject = (primary?.subject || '').toLowerCase();
+    const qLower = String(queryText || '').toLowerCase();
+    const cleaned = this.extractKeywords(queryText);
+    const tokens = cleaned.split(/\s+/).filter(t => t.length >= 3);
+
+    const subjectAliases = [
+      { match: /account|as[\s-]?\d|ind as|brs|depreciation|partnership|cash flow|inventory|inventories|reconstruction|buy.?back|branch/i, key: 'account' },
+      { match: /contract|sale of goods|unpaid seller|company|companies|llp|fema|negotiable|general clauses|statute|incorporat/i, key: 'law' },
+      { match: /income.?tax|tds|tcs|capital gain|pgbp|salary|salaries|house property|residential|deduction|assessment|transfer pricing/i, key: 'tax' },
+      { match: /gst|input tax credit|itc|supply|e.?way|customs/i, key: 'gst' },
+      { match: /cost|variance|marginal|standard costing|overheads|budget|process|abc|service costing/i, key: 'cost' },
+      { match: /audit|sa[\s-]?\d|vouching|verification|ethics|bank audit|forensic|nbcf/i, key: 'audit' },
+      { match: /fm|wacc|cost of capital|leverage|working capital|dividend|npv|irr|derivative|portfolio|mutual fund|merger|strategic|swot/i, key: 'fm' },
+      { match: /economic|demand|supply|elasticity|national income|money market|fiscal|business cycle/i, key: 'economic' },
+      { match: /math|probability|regression|correlation|index number|annuity|time value|logical/i, key: 'quantitative' }
+    ];
+    const inferredKey = subjectAliases.find(a => a.match.test(qLower))?.key || '';
+
+    const paperMatchesSubject = (p) => {
+      const pSub = `${p.subject || ''} ${p.title || ''}`.toLowerCase();
+      if (targetSubject) {
+        const subPrefix = targetSubject.split(':')[0].trim().replace(/([0-9])[ab]$/i, '$1');
+        const subCore = (targetSubject.split(':')[1] || targetSubject).split('(')[0].trim();
+        if (subPrefix && pSub.includes(subPrefix)) return true;
+        if (subCore && pSub.includes(subCore.slice(0, 12))) return true;
       }
-      if (!text) return [];
-      const chunks = [];
-      for (let i = 0; i < text.length && chunks.length < 45; i += 650) {
-        chunks.push({ text: text.slice(i, i + 650).trim() });
+      if (inferredKey && pSub.includes(inferredKey)) return true;
+      if (inferredKey === 'gst' && pSub.includes('tax')) return true;
+      if (inferredKey === 'fm' && (pSub.includes('financial management') || pSub.includes('strategic') || pSub.includes('afm'))) return true;
+      return tokens.some(t => pSub.includes(t));
+    };
+
+    const scorePaper = (p) => {
+      let s = (parseInt(p.year, 10) || 2024) * 10;
+      if (p.level === userLevel) s += 500;
+      if (paperMatchesSubject(p)) s += 300;
+      if (qLower.includes(String(p.type || '').toLowerCase())) s += 150;
+      if (p.year && qLower.includes(String(p.year))) s += 100;
+      if (p.month && qLower.includes(String(p.month).toLowerCase())) s += 80;
+      return s;
+    };
+
+    const wave1 = [];
+    const wave2 = [];
+    const caps = { PYQ: 3, RTP: 2, MTP: 2 };
+    for (const type of ['PYQ', 'RTP', 'MTP']) {
+      let list = ((MOCK_PAPERS && MOCK_PAPERS[type]) || [])
+        .filter(p => p.level === userLevel)
+        .filter(p => paperMatchesSubject(p) || tokens.length === 0)
+        .sort((a, b) => scorePaper(b) - scorePaper(a));
+
+      if (list.length === 0) {
+        list = ((MOCK_PAPERS && MOCK_PAPERS[type]) || []).filter(p => p.level === userLevel);
       }
-      const pdfFuse = new Fuse(chunks, { includeScore: true, ignoreLocation: true, threshold: 0.45, keys: ['text'] });
-      const cleaned = this.extractKeywords(queryText);
-      return pdfFuse.search(cleaned || queryText, { limit: 2 }).map(h => h.item.text);
-    } catch (e) {
-      return [];
+      if (list[0]) wave1.push(list[0]);
+      list.slice(1, caps[type]).forEach(p => wave2.push(p));
     }
+    return { wave1, wave2 };
+  },
+
+  async searchPyqRtpMtpAndAnswers(queryText, primary) {
+    if (typeof window === 'undefined' || !window.pdfjsLib) return [];
+    const { wave1, wave2 } = this.selectCandidatePapers(queryText, primary);
+    if (wave1.length === 0 && wave2.length === 0) return [];
+
+    const cleaned = this.extractKeywords(queryText);
+    const queryTokens = cleaned.split(/\s+/).filter(Boolean);
+    const specificTokens = queryTokens.filter(t => t.length >= 2 && !GENERIC_TOKENS.has(t));
+    const checkTokens = specificTokens.length > 0 ? specificTokens : queryTokens.filter(t => t.length >= 2);
+
+    const loadWavePassages = async (papers) => {
+      const passages = [];
+      await Promise.all(papers.map(async (paper) => {
+        const ansUrl = PyqMtpModule.getAnswerUrl(paper);
+        const ansText = ansUrl ? await this.extractPdfText(ansUrl, 16) : '';
+        if (ansText) {
+          passages.push(...this.splitPdfPassages(ansText, `${paper.title} — Official Suggested Answer`, `${paper.type} Answer`));
+        } else if (paper.pdfUrl) {
+          const qText = await this.extractPdfText(paper.pdfUrl, 12);
+          if (qText) {
+            passages.push(...this.splitPdfPassages(qText, `${paper.title}`, paper.type));
+          }
+        }
+      }));
+      return passages;
+    };
+
+    const scorePassages = (passages) => {
+      if (passages.length === 0) return [];
+      const paperFuse = new Fuse(passages, {
+        includeScore: true,
+        ignoreLocation: true,
+        fieldNormWeight: 0.2,
+        threshold: 0.45,
+        minMatchCharLength: 2,
+        keys: ['excerpt']
+      });
+
+      const hits = paperFuse.search(cleaned || queryText, { limit: 12 });
+      return hits
+        .map(h => {
+          const lower = h.item.excerpt.toLowerCase();
+          const tokenHits = checkTokens.filter(t => lower.includes(t)).length;
+          return { ...h.item, score: h.score ?? 1, tokenHits };
+        })
+        .filter(h => checkTokens.length === 0 ? h.score <= 0.42 : h.tokenHits >= 1)
+        .sort((a, b) => (b.tokenHits - a.tokenHits) || (a.score - b.score));
+    };
+
+    let allPassages = await loadWavePassages(wave1);
+    let ranked = scorePassages(allPassages);
+
+    if (ranked.length < 2 && wave2.length > 0) {
+      const morePassages = await loadWavePassages(wave2);
+      allPassages = allPassages.concat(morePassages);
+      ranked = scorePassages(allPassages);
+    }
+
+    const seenSources = new Set();
+    const unique = [];
+    for (const item of ranked) {
+      if (seenSources.has(item.sourceLabel)) continue;
+      seenSources.add(item.sourceLabel);
+      unique.push(item);
+      if (unique.length >= 3) break;
+    }
+    return unique;
   },
 
   async searchExternalReference(queryText) {
@@ -859,25 +1164,50 @@ export const DoubtDecoderModule = {
   },
 
   async buildHybridAnswer(queryText) {
+    const validation = this.validateCaQuery(queryText);
+    if (validation && !validation.valid) {
+      return this.formatInvalidQuestionAnswer(validation);
+    }
+
     const baseText = this.formatFuseAnswer(queryText);
     const rankedMatches = this.searchKnowledge(queryText);
     const primary = rankedMatches[0]?.item || null;
 
     const uploadedExcerpts = this.searchUploadedMaterials(queryText);
-    const pdfExcerpts = await this.searchSameOriginPdf(primary, queryText);
+    const [pdfExcerpts, paperMatches] = await Promise.all([
+      this.searchSameOriginPdf(primary, queryText),
+      this.searchPyqRtpMtpAndAnswers(queryText, primary)
+    ]);
 
     const hasRichLocalAnswer = Boolean(
       (primary && (primary.kind === 'concept' || primary.kind === 'uploaded' || primary.kind === 'question')) ||
       uploadedExcerpts.length > 0 ||
-      pdfExcerpts.length > 0
+      pdfExcerpts.length > 0 ||
+      paperMatches.length > 0
     );
 
-    const externalRef = hasRichLocalAnswer ? null : await this.searchExternalReference(queryText);
+    // Avoid external fallback if query cites a specific unverified section/standard number with 0 local/PYQ hits
+    const citesSpecificNumber = /\b(section|sec|rule|clause|para|regulation)\s*\d+\b/i.test(queryText);
+    const externalRef = (hasRichLocalAnswer || (citesSpecificNumber && rankedMatches.length === 0 && paperMatches.length === 0))
+      ? null
+      : await this.searchExternalReference(queryText);
 
-    if (rankedMatches.length === 0 && externalRef) {
+    if (rankedMatches.length === 0 && paperMatches.length === 0 && uploadedExcerpts.length === 0) {
+      if (externalRef) {
+        return [
+          '### 🤖 AI Mentor Answer',
+          `#### Overview of ${externalRef.title}\n${externalRef.extract}`,
+          '---\n*✨ Generated by CA TUTOR JS AI Mentor.*'
+        ].join('\n\n');
+      }
+      return baseText;
+    }
+
+    if (rankedMatches.length === 0 && paperMatches.length > 0) {
+      const lines = paperMatches.map(m => `*   **[${m.sourceLabel}]:** ${m.excerpt}`);
       return [
         '### 🤖 AI Mentor Answer',
-        `#### Overview of ${externalRef.title}\n${externalRef.extract}`,
+        `#### 📝 From ICAI PYQ, RTP, MTP & Suggested Answers\n${lines.join('\n')}`,
         '---\n*✨ Generated by CA TUTOR JS AI Mentor.*'
       ].join('\n\n');
     }
@@ -891,7 +1221,12 @@ export const DoubtDecoderModule = {
 
     if (pdfExcerpts.length > 0) {
       const lines = pdfExcerpts.map(txt => `*   ${txt}`);
-      extraBlocks.push(`#### 📖 Excerpts from Attached Syllabus PDF\n${lines.join('\n')}`);
+      extraBlocks.push(`#### 📖 From Syllabus Study Material\n${lines.join('\n')}`);
+    }
+
+    if (paperMatches.length > 0) {
+      const lines = paperMatches.map(m => `*   **[${m.sourceLabel}]:** ${m.excerpt}`);
+      extraBlocks.push(`#### 📝 From ICAI PYQ, RTP, MTP & Suggested Answers\n${lines.join('\n')}`);
     }
 
     if (externalRef) {
@@ -915,17 +1250,17 @@ export const DoubtDecoderModule = {
     if (rankedMatches.length === 0) {
       return `### 🤖 AI Mentor Answer
 
-#### No Exact Match Found in Local CA Database
-I searched your CA ${userLevel} syllabus, uploaded study guides, units, and illustrations using **Fuse.js**, but could not find a close local match for *"${queryText}"*.
+#### ⚠️ Not a Valid CA Question or No Match Found
+*"${queryText}"* does not match any valid ICAI Standard, Act provision, syllabus chapter, uploaded handout, or PYQ/RTP/MTP paper in **CA ${userLevel}**.
 
 ---
 
-#### Try Asking About Specific CA Topics
+#### Please Check Your Question & Try Valid Topics Like:
 *   *"What is income tax?"*
 *   *"Explain AS-2 Valuation of Inventories"*
 *   *"What is cash flow statement?"*
 *   *"How does GST Input Tax Credit work?"*
-*   *"What are the rights of an Unpaid Seller?"*`;
+*   *"Explain SA 700 / SA 315 / SA 500"*`;
     }
 
     const primaryEntry = rankedMatches[0];
@@ -1080,12 +1415,18 @@ I am your personal AI Study Mentor for your **CA ${State.user?.examLevel || 'Int
   },
 
   async generateAIResponse(queryText, box) {
-    const replyText = await this.buildHybridAnswer(queryText);
-
-    const indicator = document.getElementById('chat-typing-indicator');
-    if (indicator) indicator.remove();
-
-    State.addPoints(5);
+    let replyText = '';
+    try {
+      replyText = await this.buildHybridAnswer(queryText);
+      const isInvalid = replyText.includes('Not a Correct / Valid ICAI Question') || replyText.includes('Not a Valid CA Question');
+      if (!isInvalid) State.addPoints(5);
+    } catch (err) {
+      console.error('Doubt Decoder error:', err);
+      replyText = `### 🤖 AI Mentor Answer\n\n#### Study Search Notice\nI encountered an issue while reading one of the PDF study sources, so here is the best local syllabus match:\n\n${this.formatFuseAnswer(queryText)}`;
+    } finally {
+      const indicator = document.getElementById('chat-typing-indicator');
+      if (indicator) indicator.remove();
+    }
 
     const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     this.chatHistory.push({ sender: 'ai', text: replyText, timestamp: timeStr });
